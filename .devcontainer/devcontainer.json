@@ -1,25 +1,22 @@
 {
-  "name": "Minister of War (Android + C++20 + Kotlin)",
+  "name": "Minister of War (Android + C++20 + Kotlin + Gemini)",
   "image": "mcr.microsoft.com/devcontainers/java:17-bookworm",
   "features": {
     "ghcr.io/devcontainers/features/java:1": {
       "version": "17",
       "installGradle": true,
       "gradleVersion": "8.10.2"
-    }
+    },
+    "ghcr.io/devcontainers/features/node:1": { "version": "22" }
   },
   "containerEnv": {
     "ANDROID_HOME": "/opt/android-sdk",
     "ANDROID_SDK_ROOT": "/opt/android-sdk"
   },
-  "postCreateCommand": "bash .devcontainer/setup-android.sh",
+  "postCreateCommand": "npm install -g @google/gemini-cli && ([ -f .devcontainer/setup-android.sh ] && bash .devcontainer/setup-android.sh || true)",
   "customizations": {
     "vscode": {
-      "extensions": [
-        "fwcd.kotlin",
-        "ms-vscode.cpptools",
-        "ms-vscode.cmake-tools"
-      ]
+      "extensions": ["google.geminicodeassist", "fwcd.kotlin", "ms-vscode.cpptools", "ms-vscode.cmake-tools"]
     }
   }
 }
