@@ -1,0 +1,6 @@
+{
+  "game": "Minister of War",
+  "package": "com.asdamar.ministerofwar",
+  "obbVersion": 1,
+  "sections": ["intro", "shared", "lobby", "battle"]
+}
