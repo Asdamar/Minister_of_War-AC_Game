@@ -1,1 +1,33 @@
 
+name: Minister of War - AC Studio Terminal
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ "main" ]
+
+permissions:
+  contents: read
+
+jobs:
+  studio-terminal:
+    name: AC Studio Terminal Check
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Clone repository (SHA-256 safe)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git clone --depth 1 --branch main "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" repo
+
+      - name: Inspect Minister of War project
+        working-directory: repo
+        run: |
+          echo "Connected to Asdamar/Minister_of_War-AC_Game"
+          ls -la
+          if [ -f "project.godot" ]; then
+            echo "Godot 4 project detected!"
+          else
+            echo "Repository ready - waiting for project.godot files"
+          fi
